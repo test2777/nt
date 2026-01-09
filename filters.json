@@ -1,0 +1,200 @@
+{
+	"categoryOrder": ["All", "NosMall", "Discount", "Event"],
+	"mainCategories": [
+		{
+			"name": "NosMall",
+			"keywords": [
+				"nosmall",
+				"item mall",
+				"cash shop",
+				"mall update",
+				"nosmall:",
+				"random box",
+				"random boxes",
+				"jam-packed random boxes",
+				"jackpot",
+				"triple jackpot",
+				"treasure"
+			]
+		},
+		{
+			"name": "Discount",
+			"keywords": [
+				"discount",
+				"sale",
+				"promotion",
+				"offer",
+				"deal",
+				"bundle",
+				"price drop",
+				"reduced price",
+				"% off",
+				"percent off"
+			]
+		}
+	],
+	"eventTypes": [
+		{
+			"name": "Partner Skill Event",
+			"keywords": [
+				"partner skill event",
+				"partner skill",
+				"specialist partner",
+				"partner skills"
+			]
+		},
+		{
+			"name": "Fairy Upgrade",
+			"keywords": [
+				"fairy upgrade",
+				"fairy enchantment",
+				"fairy enhancement",
+				"fairy refine"
+			]
+		},
+		{
+			"name": "Fairy EXP",
+			"keywords": [
+				"fairy exp",
+				"fairy xp",
+				"double fairy exp",
+				"double fairy xp"
+			]
+		},
+		{
+			"name": "Tattoo Upgrade",
+			"keywords": [
+				"tattoo upgrade",
+				"tattoo upgrade event",
+				"tattoo enhancement"
+			]
+		},
+		{
+			"name": "Tattoo Event",
+			"keywords": ["tattoo event", "tattoo", "tattoos"]
+		},
+		{
+			"name": "Rune Upgrade",
+			"keywords": ["rune upgrade", "runes upgrade", "rune enhancement"]
+		},
+		{
+			"name": "Specialist Upgrade",
+			"keywords": ["specialist upgrade", "sp upgrade", "specialist enhancement"]
+		},
+		{
+			"name": "Perfection Upgrade",
+			"keywords": ["perfection upgrade", "perfection enhancement"]
+		},
+		{
+			"name": "Partner Skill Upgrade",
+			"keywords": [
+				"upgrade skill for partners",
+				"partner skill upgrade",
+				"partner skill enhancement"
+			]
+		},
+		{
+			"name": "Instant Combat",
+			"keywords": [
+				"instant combat",
+				"instant combats",
+				"instant+combat",
+				"instant+combats",
+				"ic+event",
+				"double instant combat",
+				"double instant combats"
+			]
+		},
+		{
+			"name": "EXP Boost",
+			"keywords": [
+				"double exp",
+				"exp boost",
+				"exp x2",
+				"2x exp",
+				"bonus exp",
+				"double/100% cook and fisherman exp",
+				"cooking exp",
+				"fisherman exp",
+				"family exp",
+				"double family exp",
+				"more xp when fusing specialist card for partners",
+				"fusing specialist card"
+			]
+		},
+		{
+			"name": "Double Drop",
+			"keywords": ["drop rate", "double drop", "drop boost"]
+		},
+		{
+			"name": "Gold Boost",
+			"keywords": ["double gold", "gold boost", "gold x2", "2x gold"]
+		},
+		{
+			"name": "Auctions",
+			"keywords": ["auction", "auctions", "amazing auctions"]
+		},
+		{
+			"name": "Raid Box",
+			"keywords": [
+				"raid box",
+				"raid boxes",
+				"double raid box",
+				"double raid boxes"
+			]
+		},
+		{
+			"name": "Sealed Vessels",
+			"keywords": ["sealed vessels", "sealed vessel event"]
+		},
+		{
+			"name": "Time-Space",
+			"keywords": ["time space", "time-space", "ts+event"]
+		},
+		{
+			"name": "Raid",
+			"keywords": ["raid", "boss", "dungeon", "lair", "instance", "world boss"]
+		},
+		{
+			"name": "PvP",
+			"keywords": ["pvp", "arena", "ranked", "battle", "champion", "tournament"]
+		},
+		{
+			"name": "Upgrade Equipment",
+			"keywords": [
+				"equipment upgrade",
+				"equipment enhancement",
+				"equipment enhance",
+				"weapon upgrade",
+				"weapon enhancement",
+				"armor upgrade",
+				"armour upgrade",
+				"gear upgrade",
+				"gear enhancement",
+				"refine equipment",
+				"forge equipment"
+			]
+		},
+		{
+			"name": "Seasonal",
+			"keywords": [
+				"season",
+				"anniversary",
+				"holiday",
+				"halloween",
+				"christmas",
+				"easter",
+				"valentine",
+				"summer",
+				"spring",
+				"winter",
+				"festival",
+				"new year"
+			]
+		},
+		{
+			"name": "Maintenance",
+			"keywords": ["maintenance", "patch", "update", "downtime", "hotfix"]
+		}
+	]
+}

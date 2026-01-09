@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Live NoStale events from Steam news in table and calendar views." />
+  <meta http-equiv="Cache-Control" content="no-store" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>NoStale Event Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Steam App 550470</p>
+        <h1>NoStale Event Watch</h1>
+        <p class="lede">Fresh updates from the Steam news feed, auto-loaded every visit with quick table and calendar views.</p>
+      </div>
+      <div class="hero-panel">
+        <div>
+          <p class="label">Last updated</p>
+          <p id="lastUpdated" class="value">--</p>
+        </div>
+        <button id="refreshBtn" class="ghost">Refresh now</button>
+      </div>
+    </header>
+
+      <section class="card" aria-labelledby="calendarTitle">
+        <div class="card-header calendar-header">
+          <div>
+            <h2 id="calendarTitle">Event Calendar</h2>
+            <p class="subtext">Monthly view of Steam announcements.</p>
+          </div>
+          <div class="calendar-nav">
+            <button id="prevMonth" class="ghost">Prev</button>
+            <span id="monthLabel"></span>
+            <button id="nextMonth" class="ghost">Next</button>
+          </div>
+        </div>
+        <div class="calendar-wrap">
+          <div class="calendar" id="calendarGrid"></div>
+        </div>
+      </section>
+      
+    <section class="controls">
+      <div>
+        <label for="countSelect">Items to load</label>
+        <select id="countSelect">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+          <option value="50">50</option>
+          <option value="300" selected>300</option>
+        </select>
+      </div>
+      <div>
+        <label for="eventTypeFilter">Event type</label>
+        <select id="eventTypeFilter"></select>
+      </div>
+      <div>
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter"></select>
+      </div>
+      <div class="status" id="statusMsg">Ready.</div>
+
+    </section>
+    <main class="grid">
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-header">
+          <div>
+            <h2 id="tableTitle">Event Table</h2>
+            <p class="subtext">Sorted by newest first.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Event Type</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="eventTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Data from Steam Web API ISteamNews/GetNewsForApp. If the API blocks your browser, run <code>node server.js</code> and open <code>http://localhost:5173</code>.</p>
+    </footer>
+  </div>
+</body>
+</html>
