@@ -39,7 +39,7 @@ function sendFile(res, filePath) {
 function handleProxy(req, res) {
   const requestUrl = new URL(req.url, `http://${req.headers.host}`);
   const count = requestUrl.searchParams.get("count") || "20";
-  const maxlength = requestUrl.searchParams.get("maxlength") || "300";
+  const maxlength = requestUrl.searchParams.get("maxlength") || "0";
   const steamUrl = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${APP_ID}&count=${count}&maxlength=${maxlength}&format=json`;
 
   https

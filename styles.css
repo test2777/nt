@@ -315,6 +315,11 @@ tbody tr:hover {
   color: #7a2c45;
 }
 
+.tag-partner-fusion {
+  background: #ffe0f2;
+  color: #7a2f55;
+}
+
 .tag-fairy-upgrade {
   background: #ffe1f1;
   color: #8a2f63;
@@ -348,6 +353,11 @@ tbody tr:hover {
 .tag-perfection-upgrade {
   background: #ffe9c6;
   color: #8a5a2c;
+}
+
+.tag-shell-upgrade {
+  background: #e8f1ff;
+  color: #2c4f7a;
 }
 
 .tag-double-drop {

@@ -1,6 +1,10 @@
 {
-	"categoryOrder": ["All", "NosMall", "Discount", "Event"],
+	"categoryOrder": ["All", "NosVersary", "NosMall", "Discount", "Event"],
 	"mainCategories": [
+		{
+			"name": "NosVersary",
+			"keywords": ["nosversary", "nosversary event", "nosversary!"]
+		},
 		{
 			"name": "NosMall",
 			"keywords": [
@@ -44,10 +48,34 @@
 			]
 		},
 		{
+			"name": "Partner Fusion",
+			"keywords": [
+				"partner fusion",
+				"sp partner fusion",
+				"specialist partner fusion",
+				"merging specialist partners",
+				"merge specialist partners",
+				"partner fusion event"
+			]
+		},
+		{
+			"name": "Shell Upgrade",
+			"keywords": [
+				"shell upgrade",
+				"shell upgrade event",
+				"shell stabiliser",
+				"shell stabilizer",
+				"shell powder",
+				"shell master"
+			]
+		},
+		{
 			"name": "Fairy Upgrade",
 			"keywords": [
 				"fairy upgrade",
+				"fairy upgrade event",
 				"fairy enchantment",
+				"fairy enchantment event",
 				"fairy enhancement",
 				"fairy refine"
 			]
@@ -57,6 +85,8 @@
 			"keywords": [
 				"fairy exp",
 				"fairy xp",
+				"fairy exp event",
+				"fairy xp event",
 				"double fairy exp",
 				"double fairy xp"
 			]
@@ -71,15 +101,28 @@
 		},
 		{
 			"name": "Tattoo Event",
-			"keywords": ["tattoo event", "tattoo", "tattoos"]
+			"keywords": ["tattoo event", "tattoo", "tattoos", "improving tattoos"]
 		},
 		{
 			"name": "Rune Upgrade",
-			"keywords": ["rune upgrade", "runes upgrade", "rune enhancement"]
+			"keywords": [
+				"rune upgrade",
+				"runes upgrade",
+				"rune enhancement",
+				"carving runes",
+				"runic",
+				"runic needs"
+			]
 		},
 		{
 			"name": "Specialist Upgrade",
-			"keywords": ["specialist upgrade", "sp upgrade", "specialist enhancement"]
+			"keywords": [
+				"specialist upgrade",
+				"sp upgrade",
+				"specialist enhancement",
+				"specialist card",
+				"specialist cards"
+			]
 		},
 		{
 			"name": "Perfection Upgrade",
@@ -106,9 +149,14 @@
 			]
 		},
 		{
+			"name": "Bet Event",
+			"keywords": ["bet event", "betting event", "betting"]
+		},
+		{
 			"name": "EXP Boost",
 			"keywords": [
 				"double exp",
+				"double xp",
 				"exp boost",
 				"exp x2",
 				"2x exp",
@@ -116,15 +164,22 @@
 				"double/100% cook and fisherman exp",
 				"cooking exp",
 				"fisherman exp",
+				"angler exp",
+				"angler",
+				"cook exp",
+				"cooking",
+				"pet trainer exp",
+				"pet trainer",
 				"family exp",
 				"double family exp",
+				"double family exp event",
 				"more xp when fusing specialist card for partners",
 				"fusing specialist card"
 			]
 		},
 		{
 			"name": "Double Drop",
-			"keywords": ["drop rate", "double drop", "drop boost"]
+			"keywords": ["drop rate", "double drop", "double item drops", "drop boost"]
 		},
 		{
 			"name": "Gold Boost",
@@ -156,10 +211,6 @@
 			"keywords": ["raid", "boss", "dungeon", "lair", "instance", "world boss"]
 		},
 		{
-			"name": "PvP",
-			"keywords": ["pvp", "arena", "ranked", "battle", "champion", "tournament"]
-		},
-		{
 			"name": "Upgrade Equipment",
 			"keywords": [
 				"equipment upgrade",
@@ -172,7 +223,20 @@
 				"gear upgrade",
 				"gear enhancement",
 				"refine equipment",
-				"forge equipment"
+				"forge equipment",
+				"rarity upgrade",
+				"changing rarity",
+				"rarity level",
+				"upgrade rarity"
+			]
+		},
+		{
+			"name": "Rarity Upgrade",
+			"keywords": [
+				"changing rarity",
+				"rarity level",
+				"upgrade rarity",
+				"rarity upgrade"
 			]
 		},
 		{

@@ -117,6 +117,12 @@ function scoreRules(tokens, joined, rules) {
   return best;
 }
 
+function scoreRuleByName(tokens, joined, rules, name) {
+  const rule = rules.find((entry) => entry.name === name);
+  if (!rule) return 0;
+  return rule.keywords.reduce((sum, keyword) => sum + scoreKeyword(tokens, joined, keyword), 0);
+}
+
 function matchRules(tokens, joined, rules) {
   return rules
     .map((rule) => {
@@ -139,13 +145,21 @@ function categorizeEvent(titleText, bodyText) {
   const titleJoined = titleTokens.join(" ");
   const tokens = tokenize(combinedText);
   const joined = tokens.join(" ");
+  const isPatchNotes = titleJoined.includes("patch notes");
 
   const titleMatch = scoreRules(titleTokens, titleJoined, MAIN_CATEGORY_RULES);
   const bodyMatch = scoreRules(tokens, joined, MAIN_CATEGORY_RULES);
   const mainMatch = titleMatch.score > 0 ? titleMatch : bodyMatch;
-  const mainCategory = mainMatch.score > 0 ? mainMatch.name : "Event";
+  let mainCategory = mainMatch.score > 0 ? mainMatch.name : "Event";
+  const discountScore =
+    scoreRuleByName(titleTokens, titleJoined, MAIN_CATEGORY_RULES, "Discount") ||
+    scoreRuleByName(tokens, joined, MAIN_CATEGORY_RULES, "Discount");
 
-  const eventTypes = matchRules(tokens, joined, EVENT_TYPE_RULES);
+  if (discountScore > 0 && mainCategory === "NosMall") {
+    mainCategory = "Discount";
+  }
+
+  const eventTypes = isPatchNotes ? [] : matchRules(tokens, joined, EVENT_TYPE_RULES);
   const uniqueEventTypes = eventTypes.length ? eventTypes : [];
 
   const filteredEventTypes = uniqueEventTypes.filter((type) => {
@@ -163,6 +177,7 @@ function categorizeEvent(titleText, bodyText) {
         uniqueEventTypes.includes("Rune Upgrade") ||
         uniqueEventTypes.includes("Specialist Upgrade") ||
         uniqueEventTypes.includes("Perfection Upgrade") ||
+        uniqueEventTypes.includes("Shell Upgrade") ||
         tokens.includes("fairy") ||
         tokens.includes("tattoo") ||
         tokens.includes("rune") ||
@@ -173,10 +188,19 @@ function categorizeEvent(titleText, bodyText) {
     if (type === "Tattoo Event") {
       return !uniqueEventTypes.includes("Tattoo Upgrade");
     }
+    if (type === "Partner Skill Event") {
+      return !uniqueEventTypes.includes("Partner Fusion");
+    }
+    if (type === "Specialist Upgrade") {
+      return !uniqueEventTypes.includes("Partner Fusion");
+    }
+    if (type === "Rarity Upgrade") {
+      return !uniqueEventTypes.includes("EXP Boost");
+    }
     return true;
   });
 
-  if (mainCategory !== "Event") {
+  if (mainCategory !== "Event" && mainCategory !== "NosVersary") {
     return { mainCategory, eventTypes: [] };
   }
 
@@ -235,7 +259,9 @@ function renderTable(items) {
     title.textContent = item.title;
     const excerpt = document.createElement("div");
     excerpt.className = "subtext";
-    excerpt.textContent = item.excerpt;
+    if (!item.isPatchNotes) {
+      excerpt.textContent = item.excerpt;
+    }
     titleCell.appendChild(title);
     titleCell.appendChild(excerpt);
 
@@ -340,23 +366,23 @@ function renderCalendar(items) {
       cell.appendChild(badge);
 
       events.slice(0, 2).forEach((event) => {
-        const title = document.createElement("div");
-        title.className = "event-title";
-        const primaryTag =
-          event.eventTypes.length > 0
-            ? event.eventTypes[0]
+      const title = document.createElement("div");
+      title.className = "event-title";
+      const primaryTag =
+        event.eventTypes.length > 0
+          ? event.eventTypes[0]
             : event.mainCategory === "Event"
             ? "Event"
             : event.mainCategory;
         const extraCount =
           event.eventTypes.length > 1 ? ` +${event.eventTypes.length - 1}` : "";
-        const tag = document.createElement("span");
-        tag.className = categoryClass(primaryTag);
-        tag.textContent = `${primaryTag}${extraCount}`;
-        title.appendChild(tag);
-        title.appendChild(document.createTextNode(event.title));
-        cell.appendChild(title);
-      });
+      const tag = document.createElement("span");
+      tag.className = categoryClass(primaryTag);
+      tag.textContent = `${primaryTag}${extraCount}`;
+      title.appendChild(tag);
+      title.appendChild(document.createTextNode(event.title));
+      cell.appendChild(title);
+    });
     }
 
     elements.calendarGrid.appendChild(cell);
@@ -375,6 +401,7 @@ function normalizeItems(items) {
         url: item.url,
         date,
         excerpt: cleanExcerpt(item.contents),
+        isPatchNotes: titleText.toLowerCase().includes("patch notes"),
         ...categorizeEvent(titleText, bodyText),
       };
     })
@@ -382,13 +409,14 @@ function normalizeItems(items) {
 }
 
 function buildRequestUrls(count) {
-  const directUrl = `${DEFAULT_API_BASE}?appid=${APP_ID}&count=${count}&maxlength=300&format=json`;
+  const maxlength = 0;
+  const directUrl = `${DEFAULT_API_BASE}?appid=${APP_ID}&count=${count}&maxlength=${maxlength}&format=json`;
 
   if (location.origin === "null") {
     return [directUrl];
   }
 
-  const proxyUrl = `${location.origin}/steam-news?count=${count}&maxlength=300`;
+  const proxyUrl = `${location.origin}/steam-news?count=${count}&maxlength=${maxlength}`;
   return [proxyUrl, directUrl];
 }
 

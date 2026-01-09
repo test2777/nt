@@ -15,3 +15,6 @@ sealed vessels event
 double family exp event
 more xp when fusing specialist card for partners
 fairy upgrade event
+fairy Enchantment event
+fairy exp event
+shell upgrade event
